@@ -1,0 +1,52 @@
+from google.colab import files
+uploaded = files.upload()
+
+import pandas as pd
+df = pd.read_csv("data.csv")
+df.head()
+df.info()
+df.describe()
+
+
+
+df.isnull().sum()
+
+df['Weight'] = df['Weight'].fillna(df['Weight'].mean())
+
+df[['Volume','Weight','CO2']] = df[['Volume','Weight','CO2']].fillna(df[['Volume','Weight','CO2']].mean())
+
+df['Model'] = df['Model'].fillna(df['Model'].mode()[0])
+
+import matplotlib.pyplot as plt
+
+df['CO2'].hist()
+plt.show()
+
+import matplotlib.pyplot as plt
+
+df['Weight'].hist()
+plt.show()
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("data.csv")
+
+
+print(df.describe())
+
+
+print(df.isnull().sum())
+
+
+df['CO2'].hist()
+plt.title("CO2 Distribution")
+plt.xlabel("CO2 Emission")
+plt.ylabel("Count")
+plt.show()
+
+
+sns.heatmap(df[['Volume','Weight','CO2']].corr(), annot=True)
+plt.title("Correlation Heatmap")
+plt.show()
